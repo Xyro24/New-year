@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 — Masi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Warm Editorial Serif) & DM Sans (Clean Minimal Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-ivory: #FFFBF7;
+            --paper: #FFFDFB;
+            --blush: #F5E6E4;
+            --rose: #B85D66;
+            --rose-dark: #8F424A;
+            --gold: #C69B4B;
+            --gold-light: #E8CFA0;
+            --ink: #3B2A26;
+            --ink-muted: #755E58;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-ivory);
+            color: var(--ink);
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-serif-warm {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Subtle Linen / Rose-Ivory Paper Background */
+        .linen-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 14% 16%, rgba(245, 230, 228, 0.75), transparent 45%),
+                radial-gradient(circle at 86% 84%, rgba(198, 155, 75, 0.12), transparent 46%),
+                radial-gradient(circle at 50% 50%, rgba(184, 93, 102, 0.04), transparent 62%),
+                repeating-radial-gradient(circle at 0 0, rgba(59, 42, 38, 0.011) 0, rgba(59, 42, 38, 0.011) 1px, transparent 1px, transparent 3px);
+        }
+
+        /* Full-Screen Rose-Petal & Gold Confetti Canvas */
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* Stage Layout */
+        .stage-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4.75rem 1.25rem 3.5rem;
+        }
+
+        /* =========================================================
+           STEP 1: SEALED ENVELOPE
+        ========================================================= */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            aspect-ratio: 4 / 2.75;
+            transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .envelope-wrapper.hidden-stage {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(150deg, #FFFDFB 0%, #F8EEEA 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(198, 155, 75, 0.38);
+            box-shadow:
+                0 28px 60px rgba(143, 66, 74, 0.11),
+                0 8px 20px rgba(59, 42, 38, 0.04),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+            overflow: hidden;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 56%;
+            transform-origin: top center;
+            background: linear-gradient(180deg, #FFF9F5 0%, #F3E4DF 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-bottom: 1px solid rgba(198, 155, 75, 0.25);
+            box-shadow: 0 10px 24px rgba(59, 42, 38, 0.05);
+            transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+        }
+
+        .envelope-wrapper.opening .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .ribbon-layer {
+            transition: opacity 0.6s ease, transform 0.7s ease;
+        }
+
+        .envelope-wrapper.opening .ribbon-layer {
+            opacity: 0;
+            transform: scale(1.06);
+        }
+
+        /* Embossed Rose-Terracotta & Gold Wax Seal Button */
+        .wax-seal-btn {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            width: 84px;
+            height: 84px;
+            border-radius: 9999px;
+            border: 2px solid var(--gold-light);
+            cursor: pointer;
+            background: radial-gradient(circle at 32% 28%, #CC727B 0%, #B85D66 52%, #8F424A 100%);
+            box-shadow:
+                0 12px 28px rgba(143, 66, 74, 0.36),
+                inset 0 2px 6px rgba(255, 242, 232, 0.38),
+                inset 0 -3px 8px rgba(68, 26, 30, 0.38);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFBF7;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, opacity 0.45s ease;
+        }
+
+        .wax-seal-btn::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 9999px;
+            border: 1px dashed rgba(232, 207, 160, 0.65);
+        }
+
+        .wax-seal-btn:hover {
+            transform: translate(-50%, -50%) scale(1.07);
+            box-shadow:
+                0 16px 34px rgba(143, 66, 74, 0.42),
+                inset 0 2px 7px rgba(255, 242, 232, 0.45);
+        }
+
+        .wax-seal-btn:active {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+
+        .envelope-wrapper.opening .wax-seal-btn {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.72);
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           STEP 2 & 3: FOLDED CARD COVER -> TWO-PAGE 3D SPREAD
+        ========================================================= */
+        .card-stage {
+            position: absolute;
+            width: 100%;
+            max-width: 820px;
+            opacity: 0;
+            transform: translateY(36px) scale(0.96);
+            pointer-events: none;
+            transition: opacity 0.8s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-stage.active {
+            position: relative;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Step 2: Closed Front Cover */
+        .card-cover-view {
+            width: 100%;
+            max-width: 440px;
+            min-height: 460px;
+            background: linear-gradient(155deg, #FFFDFB 0%, #F8EFEC 100%);
+            border-radius: 22px;
+            border: 1px solid rgba(198, 155, 75, 0.45);
+            box-shadow:
+                0 28px 65px rgba(143, 66, 74, 0.1),
+                inset 0 0 0 10px rgba(255, 255, 255, 0.7),
+                inset 0 0 0 11px rgba(184, 93, 102, 0.22);
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            transition: transform 0.75s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.55s ease;
+        }
+
+        .card-cover-view.hide-cover {
+            opacity: 0;
+            transform: rotateY(-38deg) scale(0.92);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        /* Step 3: Two-Page Open Spread */
+        .card-spread-view {
+            width: 100%;
+            background: var(--paper);
+            border-radius: 24px;
+            border: 1px solid rgba(198, 155, 75, 0.42);
+            box-shadow:
+                0 30px 70px rgba(143, 66, 74, 0.1),
+                0 6px 20px rgba(59, 42, 38, 0.04);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr;
+            position: absolute;
+            opacity: 0;
+            transform: perspective(1400px) rotateY(16deg) scale(0.95);
+            pointer-events: none;
+            transition: opacity 0.75s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (min-width: 768px) {
+            .card-spread-view {
+                grid-template-columns: 42% 58%;
+                min-height: 500px;
+            }
+        }
+
+        .card-spread-view.show-spread {
+            position: relative;
+            opacity: 1;
+            transform: perspective(1400px) rotateY(0deg) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Left Page: Rose-Terracotta Blessing Panel */
+        .spread-left {
+            background: linear-gradient(160deg, #B85D66 0%, #8F424A 100%);
+            color: #FFFBF7;
+            position: relative;
+            padding: 2.75rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-bottom: 3px solid var(--gold-light);
+        }
+
+        @media (min-width: 768px) {
+            .spread-left {
+                border-bottom: none;
+                border-right: 3px solid var(--gold-light);
+            }
+        }
+
+        /* Right Page: Soft Ivory Letter Panel */
+        .spread-right {
+            background: linear-gradient(160deg, #FFFDFB 0%, #FBF3F1 100%);
+            position: relative;
+            padding: 2.5rem 1.85rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        @media (min-width: 640px) {
+            .spread-right {
+                padding: 3.25rem 3rem;
+            }
+        }
+
+        /* Subtle Gold Foil Corner Accents */
+        .corner-ornament {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            pointer-events: none;
+            opacity: 0.78;
+        }
+
+        /* Audio Equalizer Bars */
+        .eq-bar {
+            width: 2px;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--ink-muted);
+            transition: height 0.25s ease, background-color 0.25s ease;
+        }
+        .eq-playing .eq-bar {
+            background: var(--rose);
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eq 1.4s ease-in-out infinite; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eq 1.05s ease-in-out infinite 0.2s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eq 1.55s ease-in-out infinite 0.38s; }
+
+        @keyframes eq {
+            0%, 100% { height: 4px; opacity: 0.45; }
+            50% { height: 12px; opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="linen-bg"></div>
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Discreet Top Right Sound Toggle -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-5 py-4 flex items-center justify-end pointer-events-none">
+        <button id="sound-toggle" aria-label="Toggle Sound" class="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md border border-[#C69B4B]/40 hover:border-[#B85D66]/60 text-xs font-medium tracking-[0.06em] text-[#3B2A26] shadow-sm transition-colors">
+            <span id="eq-bars" class="flex items-center gap-[2px] h-3">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+            </span>
+            <span id="sound-label">Sound Off</span>
+        </button>
+    </header>
+
+    <main class="stage-container">
+
+        <!-- =========================================================
+             STEP 1: SEALED ENVELOPE
+        ========================================================= -->
+        <section id="envelope-stage" class="envelope-wrapper" aria-label="Sealed Greeting Card Envelope">
+            <div class="envelope-body">
+                <!-- Clean Envelope Label -->
+                <div class="absolute inset-0 flex flex-col items-center justify-end pb-7 sm:pb-9 px-6 text-center z-[1] pointer-events-none">
+                    <p class="font-serif-warm font-semibold text-2xl sm:text-[28px] text-[#B85D66] leading-tight">
+                        Happy New Year 2027
+                    </p>
+                    <p class="text-xs font-medium tracking-[0.18em] uppercase text-[#C69B4B] mt-1">
+                        Masi
+                    </p>
+                </div>
+
+                <!-- Vertical & Horizontal Rose-Gold Silk Ribbon -->
+                <svg class="ribbon-layer absolute inset-0 w-full h-full z-[4] pointer-events-none" viewBox="0 0 450 309" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="150" width="450" height="15" fill="url(#roseGoldH)"/>
+                    <rect x="0" y="150" width="450" height="1.5" fill="#E8CFA0" opacity="0.85"/>
+                    <rect x="0" y="163.5" width="450" height="1.5" fill="#8F424A" opacity="0.35"/>
+
+                    <rect x="217.5" y="0" width="15" height="309" fill="url(#roseGoldV)"/>
+                    <rect x="217.5" y="0" width="1.5" height="309" fill="#E8CFA0" opacity="0.85"/>
+                    <rect x="231" y="0" width="1.5" height="309" fill="#8F424A" opacity="0.35"/>
+
+                    <defs>
+                        <linearGradient id="roseGoldH" x1="0" y1="150" x2="450" y2="150" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#C69B4B"/>
+                            <stop offset="0.5" stop-color="#B85D66"/>
+                            <stop offset="1" stop-color="#C69B4B"/>
+                        </linearGradient>
+                        <linearGradient id="roseGoldV" x1="225" y1="0" x2="225" y2="309" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#C69B4B"/>
+                            <stop offset="0.5" stop-color="#B85D66"/>
+                            <stop offset="1" stop-color="#C69B4B"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <!-- Envelope Top Flap -->
+                <div class="envelope-flap"></div>
+            </div>
+
+            <!-- Embossed Wax Seal Button ("Kholo") -->
+            <button id="wax-seal-btn" class="wax-seal-btn" aria-label="Open Envelope">
+                Kholo
+            </button>
+        </section>
+
+        <!-- =========================================================
+             STEP 2 & 3: CARD COVER -> TWO-PAGE 3D SPREAD
+        ========================================================= -->
+        <section id="card-stage" class="card-stage" aria-label="Greeting Card for Masi">
+
+            <!-- STEP 2: Folded Front Cover -->
+            <div id="card-cover-view" class="card-cover-view">
+                <!-- Gold Foil Floral Corners -->
+                <svg class="corner-ornament top-4 left-4 text-[#C69B4B]" viewBox="0 0 36 36" fill="none">
+                    <path d="M2 34V6C2 3.79086 3.79086 2 6 2H34" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M7 22C7 13.7157 13.7157 7 22 7" stroke="#B85D66" stroke-width="1.1" opacity="0.6"/>
+                    <circle cx="9" cy="9" r="2.2" fill="currentColor"/>
+                </svg>
+                <svg class="corner-ornament top-4 right-4 text-[#C69B4B] rotate-90" viewBox="0 0 36 36" fill="none">
+                    <path d="M2 34V6C2 3.79086 3.79086 2 6 2H34" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M7 22C7 13.7157 13.7157 7 22 7" stroke="#B85D66" stroke-width="1.1" opacity="0.6"/>
+                    <circle cx="9" cy="9" r="2.2" fill="currentColor"/>
+                </svg>
+                <svg class="corner-ornament bottom-4 left-4 text-[#C69B4B] -rotate-90" viewBox="0 0 36 36" fill="none">
+                    <path d="M2 34V6C2 3.79086 3.79086 2 6 2H34" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M7 22C7 13.7157 13.7157 7 22 7" stroke="#B85D66" stroke-width="1.1" opacity="0.6"/>
+                    <circle cx="9" cy="9" r="2.2" fill="currentColor"/>
+                </svg>
+                <svg class="corner-ornament bottom-4 right-4 text-[#C69B4B] rotate-180" viewBox="0 0 36 36" fill="none">
+                    <path d="M2 34V6C2 3.79086 3.79086 2 6 2H34" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M7 22C7 13.7157 13.7157 7 22 7" stroke="#B85D66" stroke-width="1.1" opacity="0.6"/>
+                    <circle cx="9" cy="9" r="2.2" fill="currentColor"/>
+                </svg>
+
+                <!-- Minimal Lotus / Floral Accent -->
+                <svg class="w-14 h-14 text-[#C69B4B] mb-5" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M28 12C28 12 22 21 22 29C22 33 24.7 36 28 36C31.3 36 34 33 34 29C34 21 28 12 28 12Z" stroke="#B85D66" stroke-width="1.6" fill="#F5E6E4"/>
+                    <path d="M22 31C16 29 12 24 12 18C18 19 23 23 25 29" stroke="#C69B4B" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M34 31C40 29 44 24 44 18C38 19 33 23 31 29" stroke="#C69B4B" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M16 38H40" stroke="#C69B4B" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="28" cy="42" r="2" fill="#B85D66" opacity="0.7"/>
+                </svg>
+
+                <p class="text-[11px] font-medium uppercase tracking-[0.24em] text-[#C69B4B] mb-3">
+                    1 January 2027
+                </p>
+
+                <h1 class="font-serif-warm font-semibold text-4xl sm:text-[46px] leading-[1.08] text-[#3B2A26]">
+                    Happy New Year<br>2027
+                </h1>
+
+                <p class="font-serif-warm italic text-2xl text-[#B85D66] mt-2.5">
+                    Masi
+                </p>
+
+                <div class="w-12 h-[1px] bg-[#C69B4B] my-7"></div>
+
+                <button id="read-wishes-btn" type="button" class="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#B85D66] hover:bg-[#8F424A] text-[#FFFBF7] text-xs sm:text-sm font-medium tracking-[0.08em] shadow-md transition-all">
+                    Read Wishes
+                </button>
+            </div>
+
+            <!-- STEP 3: Two-Page 3D Spread -->
+            <div id="card-spread-view" class="card-spread-view">
+
+                <!-- Left Page: Blessing Graphic & Short Line -->
+                <div class="spread-left">
+                    <div class="absolute inset-4 rounded-xl border border-[#E8CFA0]/40 pointer-events-none"></div>
+
+                    <!-- Minimalist SVG Diya / Floral Motif -->
+                    <svg class="w-24 h-24 text-[#E8CFA0] mb-6 opacity-95" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3"/>
+                        <circle cx="50" cy="50" r="31" stroke="currentColor" stroke-width="1"/>
+                        <!-- Delicate Floral Petals -->
+                        <path d="M50 13C53.5 23 53.5 31 50 37C46.5 31 46.5 23 50 13Z" stroke="currentColor" stroke-width="1.1"/>
+                        <path d="M50 87C53.5 77 53.5 69 50 63C46.5 69 46.5 77 50 87Z" stroke="currentColor" stroke-width="1.1"/>
+                        <path d="M13 50C23 46.5 31 46.5 37 50C31 53.5 23 53.5 13 50Z" stroke="currentColor" stroke-width="1.1"/>
+                        <path d="M87 50C77 46.5 69 46.5 63 50C69 53.5 77 53.5 87 50Z" stroke="currentColor" stroke-width="1.1"/>
+                        <!-- Diya Flame & Bowl -->
+                        <path d="M50 35C50 35 45 43 45 47C45 49.8 47.2 52 50 52C52.8 52 55 49.8 55 47C55 43 50 35 50 35Z" fill="#E8CFA0"/>
+                        <path d="M36 54H64C62.8 60.5 57 65 50 65C43 65 37.2 60.5 36 54Z" stroke="currentColor" stroke-width="1.5" fill="rgba(232,207,160,0.22)"/>
+                    </svg>
+
+                    <p class="font-serif-warm font-semibold text-5xl sm:text-6xl tracking-[0.04em] text-[#E8CFA0]">
+                        2027
+                    </p>
+
+                    <div class="w-12 h-[1px] bg-[#E8CFA0]/60 my-5"></div>
+
+                    <p class="font-serif-warm italic text-lg sm:text-[21px] text-[#FFFBF7] leading-relaxed max-w-xs">
+                        Naya saal aapke liye sukoon, sehat aur dher saari khushiyan lekar aaye.
+                    </p>
+                </div>
+
+                <!-- Right Page: Heartfelt Hinglish Letter -->
+                <div class="spread-right">
+                    <!-- Subtle Gold Foil Corners -->
+                    <svg class="corner-ornament top-3.5 right-3.5 text-[#C69B4B] rotate-90" viewBox="0 0 36 36" fill="none">
+                        <path d="M2 34V6C2 3.79086 3.79086 2 6 2H34" stroke="currentColor" stroke-width="1.4"/>
+                        <circle cx="8" cy="8" r="1.8" fill="currentColor"/>
+                    </svg>
+                    <svg class="corner-ornament bottom-3.5 right-3.5 text-[#C69B4B] rotate-180" viewBox="0 0 36 36" fill="none">
+                        <path d="M2 34V6C2 3.79086 3.79086 2 6 2H34" stroke="currentColor" stroke-width="1.4"/>
+                        <circle cx="8" cy="8" r="1.8" fill="currentColor"/>
+                    </svg>
+
+                    <div class="font-serif-warm text-[21px] sm:text-[23px] leading-[1.68] text-[#3B2A26] space-y-5">
+                        <div>
+                            <p class="font-semibold text-[#B85D66] text-2xl sm:text-[27px]">Masi,</p>
+                            <p class="font-semibold text-[#3B2A26]">Happy New Year 2027.</p>
+                        </div>
+
+                        <p>
+                            Aap sirf Masi nahi ho, mere liye ek doosri maa jaisi ho. Aapka pyaar, aapki care aur har baar muskurakar milna—yeh sab bahut khaas hai.
+                        </p>
+
+                        <p>
+                            Bhagwan se bas yahi dua hai ki naya saal aapki life me dher saari sehat, khushiyan aur sukoon lekar aaye. Aap hamesha aise hi khush raho aur muskurate raho.
+                    <div class="mt-8 pt-6 border-t border-[#C69B4B]/30 flex flex-col items-end justify-center text-right">
+                        <p class="font-serif-warm text-xl sm:text-2xl text-[#3B2A26]">
+                            Pranam
+                        </p>
+                        <p class="font-serif-warm font-semibold text-2xl sm:text-[26px] text-[#B85D66]">
+                            &mdash; Raja
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discreet Bottom Controls -->
+            <div id="card-controls" class="mt-7 flex flex-wrap items-center justify-center gap-3 opacity-0 transition-opacity duration-500">
+                <button id="petals-btn" class="px-5 py-2.5 rounded-full border border-[#C69B4B]/55 bg-white/90 hover:bg-white text-xs sm:text-sm font-medium tracking-[0.04em] text-[#B85D66] shadow-sm transition-all">
+                    Send Petals
+                </button>
+                <button id="close-card-btn" class="px-5 py-2.5 rounded-full border border-[#3B2A26]/15 bg-white/80 hover:bg-white text-xs sm:text-sm font-medium tracking-[0.04em] text-[#755E58] hover:text-[#3B2A26] shadow-sm transition-all">
+                    Close Card
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           1. GENTLE ROSE-PETAL & GOLD CONFETTI CANVAS
+        ========================================================= */
+        const canvas = document.getElementById('fx-canvas');
+        const ctx = canvas.getContext('2d');
+        let cw, ch;
+        let petals = [];
+
+        const petalColors = ['#B85D66', '#D99BA2', '#F5E6E4', '#C69B4B', '#E8CFA0'];
+
+        function resizeCanvas() {
+            cw = canvas.width = window.innerWidth;
+            ch = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function showerPetals(count = 40) {
+            for (let i = 0; i < count; i++) {
+                const driftRight = Math.random() > 0.5;
+                petals.push({
+                    x: Math.random() * cw,
+                    y: -20 - Math.random() * 140,
+                    vx: (Math.random() - 0.5) * 1.4 + (driftRight ? 0.3 : -0.3),
+                    vy: Math.random() * 1.9 + 1.25,
+                    size: Math.random() * 6 + 4.8,
+                    color: petalColors[Math.floor(Math.random() * petalColors.length)],
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 2.2,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    swaySpeed: Math.random() * 0.028 + 0.018,
+                    alpha: 0.88,
+                    isPetal: Math.random() > 0.3
+                });
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, cw, ch);
+
+            for (let i = petals.length - 1; i >= 0; i--) {
+                const p = petals[i];
+                p.swayPhase += p.swaySpeed;
+                p.x += p.vx + Math.sin(p.swayPhase) * 0.85;
+                p.y += p.vy;
+                p.rot += p.rotSpeed;
+
+                if (p.y > ch + 40) {
+                    petals.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rot * Math.PI) / 180);
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+
+                if (p.isPetal) {
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillRect(-p.size * 0.42, -p.size * 0.28, p.size * 0.84, p.size * 0.56);
+                }
+
+                ctx.restore();
+            }
+
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.onload = function () {
+            animateCanvas();
+        };
+
+        /* =========================================================
+           2. WEB AUDIO API — NOSTALGIC INDIAN PENTATONIC MELODY
+        ========================================================= */
+        let audioCtx = null;
+        let masterGain = null;
+        let isPlaying = false;
+        let loopTimer = null;
+        let step = 0;
+
+        // Soft Raag Bhupali inspired pentatonic scale (C, D, E, G, A)
+        const melody = [
+            { f: 261.63, drone: true },
+            { f: 293.66 },
+            { f: 329.63 },
+            { f: 392.00 },
+            { f: 440.00 },
+            { f: 523.25 },
+            { f: 440.00 },
+            { f: 392.00 },
+            { f: 329.63, drone: true },
+            { f: 392.00 },
+            { f: 329.63 },
+            { f: 293.66 },
+            { f: 261.63 }
+        ];
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AC();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = 0.16;
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playFluteNote(freq, dur = 1.65) {
+            if (!audioCtx || !isPlaying) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.18, now + 0.14);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + dur + 0.05);
+        }
+
+        function playTanpuraPad() {
+            if (!audioCtx || !isPlaying) return;
+            const now = audioCtx.currentTime;
+            [130.81, 196.00].forEach((f) => {
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, now);
+                g.gain.setValueAtTime(0.0001, now);
+                g.gain.linearRampToValueAtTime(0.04, now + 0.8);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + 4.5);
+                osc.connect(g);
+                g.connect(masterGain);
+                osc.start(now);
+                osc.stop(now + 4.6);
+            });
+        }
+
+        function tickMusic() {
+            if (!isPlaying) return;
+            const item = melody[step];
+            playFluteNote(item.f, 1.75);
+            if (item.drone) playTanpuraPad();
+            step = (step + 1) % melody.length;
+            loopTimer = setTimeout(tickMusic, 760);
+        }
+
+        function setSoundUI(on) {
+            document.getElementById('eq-bars').classList.toggle('eq-playing', on);
+            document.getElementById('sound-label').textContent = on ? 'Sound On' : 'Sound Off';
+        }
+
+        function startMusic() {
+            try {
+                initAudio();
+                if (isPlaying) return;
+                isPlaying = true;
+                setSoundUI(true);
+                tickMusic();
+            } catch (e) {}
+        }
+
+        function stopMusic() {
+            isPlaying = false;
+            clearTimeout(loopTimer);
+            setSoundUI(false);
+        }
+
+        document.getElementById('sound-toggle').addEventListener('click', () => {
+            if (isPlaying) stopMusic();
+            else startMusic();
+        });
+
+        /* =========================================================
+           3. ENVELOPE -> COVER -> TWO-PAGE SPREAD FLOW
+        ========================================================= */
+        const envelopeStage = document.getElementById('envelope-stage');
+        const waxSealBtn = document.getElementById('wax-seal-btn');
+        const cardStage = document.getElementById('card-stage');
+        const cardCoverView = document.getElementById('card-cover-view');
+        const cardSpreadView = document.getElementById('card-spread-view');
+        const readWishesBtn = document.getElementById('read-wishes-btn');
+        const cardControls = document.getElementById('card-controls');
+        const petalsBtn = document.getElementById('petals-btn');
+        const closeCardBtn = document.getElementById('close-card-btn');
+
+        // Step 1: Break Wax Seal ("Kholo")
+        waxSealBtn.addEventListener('click', () => {
+            startMusic();
+            showerPetals(38);
+            envelopeStage.classList.add('opening');
+
+            setTimeout(() => {
+                envelopeStage.classList.add('hidden-stage');
+                cardStage.classList.add('active');
+            }, 560);
+        });
+
+        // Step 2: Click "Read Wishes" -> Open Two-Page Spread
+        readWishesBtn.addEventListener('click', () => {
+            if (!isPlaying) startMusic();
+            showerPetals(34);
+            cardCoverView.classList.add('hide-cover');
+            setTimeout(() => {
+                cardSpreadView.classList.add('show-spread');
+                cardControls.classList.remove('opacity-0');
+            }, 220);
+        });
+
+        // Send Petals
+        petalsBtn.addEventListener('click', () => {
+            if (!isPlaying) startMusic();
+            showerPetals(45);
+        });
+
+        // Close Card
+        closeCardBtn.addEventListener('click', () => {
+            cardControls.classList.add('opacity-0');
+            cardSpreadView.classList.remove('show-spread');
+
+            setTimeout(() => {
+                cardCoverView.classList.remove('hide-cover');
+                cardStage.classList.remove('active');
+                envelopeStage.classList.remove('hidden-stage');
+                setTimeout(() => {
+                    envelopeStage.classList.remove('opening');
+                }, 120);
+            }, 450);
+        });
+    </script>
+</body>
+</html>
